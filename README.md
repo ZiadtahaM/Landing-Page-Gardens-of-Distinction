@@ -4,7 +4,7 @@ A high-fidelity landscape and garden design landing page. This project focuses o
 
 ## Business Value
 
-Gardens of Distinction provides a robust digital foundation for landscaping and design professionals:
+Gardens of Distinction provides a digital foundation for landscaping and design professionals:
 * Market Authority: A professional, high-end aesthetic designed to build user trust and establish market presence.
 * User Engagement: Integrated interactive elements and transitions to improve information retention and user journey depth.
 * Multi-Device Reach: Precision-engineered responsive design ensuring a flawless experience from desktop to mobile platforms.
@@ -13,7 +13,7 @@ Gardens of Distinction provides a robust digital foundation for landscaping and 
 
 The platform is built using optimized static web technologies for maximum delivery speed and reliability:
 * Fluid Responsive Architecture: Implements advanced CSS layouts and media queries for consistent UI delivery across all screen sizes.
-* Interactive Content Layers: Custom JavaScript-driven transitions and logic for high-performance interaction.
+* Interactive Content Layers: Custom JavaScript-driven transitions and logic for interaction.
 * Performance-Optimized Core: Lightweight codebase with minimal overhead, ensuring rapid Time to First Byte (TTFB) and seamless rendering.
 * High-Fidelity Visuals: Precise implementation of UI elements to maintain a premium aesthetic.
 
