@@ -1,1087 +1,341 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gardens of Distinction | Landscape design (demo)</title>
-    <meta name="description" content="Gardens of Distinction is a demo landing page for a landscape and garden design company.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary-green: #2d6a4f;
-            --light-green: #52b788;
-            --accent-green: #95d5b2;
-            --pale-green: #d8f3dc;
-            --dark-green: #1b5e3f;
-            --text-dark: #2d3436;
-            --text-light: #636e72;
-            --white: #ffffff;
-            --light-gray: #f5f5f5;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            color: var(--text-dark);
-            line-height: 1.6;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-
-        header {
-            background-color: var(--primary-green);
-            color: var(--white);
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            font-size: 1.8rem;
-            font-weight: bold;
-        }
-
-        .logo i {
-            margin-right: 10px;
-            color: var(--accent-green);
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-
-        nav ul li {
-            margin-left: 2rem;
-        }
-
-        nav ul li a {
-            color: var(--white);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        nav ul li a:hover {
-            color: var(--accent-green);
-        }
-
-        .hero {
-            background: linear-gradient(rgba(45, 106, 79, 0.7), rgba(45, 106, 79, 0.7)), 
-                        url('https://picsum.photos/seed/garden-hero/1600/800.jpg');
-            background-size: cover;
-            background-position: center;
-            height: 80vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: var(--white);
-        }
-
-        .hero-content h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
-
-        .hero-content p {
-            font-size: 1.5rem;
-            max-width: 800px;
-            margin: 0 auto 2rem;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            background-color: var(--light-green);
-            color: var(--white);
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-
-        .btn:hover {
-            background-color: var(--dark-green);
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .about {
-            padding: 80px 0;
-            background-color: var(--pale-green);
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-            color: var(--primary-green);
-            font-size: 2.5rem;
-        }
-
-        .about-content {
-            display: flex;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-text {
-            flex: 1;
-        }
-
-        .about-text p {
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-            color: var(--text-dark);
-        }
-
-        .about-image {
-            flex: 1;
-        }
-
-        .about-image img {
-            width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .services {
-            padding: 80px 0;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .service-card {
-            background-color: var(--white);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .service-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .service-content {
-            padding: 1.5rem;
-        }
-
-        .service-content h3 {
-            color: var(--primary-green);
-            margin-bottom: 1rem;
-        }
-
-        .service-content p {
-            color: var(--text-light);
-            margin-bottom: 1.5rem;
-        }
-
-        .pricing {
-            padding: 80px 0;
-            background-color: var(--pale-green);
-        }
-
-        .pricing-table {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .pricing-card {
-            background-color: var(--white);
-            border-radius: 10px;
-            padding: 2rem;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s;
-        }
-
-        .pricing-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .pricing-card.featured {
-            background-color: var(--primary-green);
-            color: var(--white);
-            transform: scale(1.05);
-        }
-
-        .pricing-card.featured .btn {
-            background-color: var(--white);
-            color: var(--primary-green);
-        }
-
-        .pricing-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .price {
-            font-size: 3rem;
-            font-weight: bold;
-            margin: 1rem 0;
-        }
-
-        .price span {
-            font-size: 1rem;
-            font-weight: normal;
-        }
-
-        .pricing-features {
-            list-style: none;
-            margin: 2rem 0;
-        }
-
-        .pricing-features li {
-            margin-bottom: 0.8rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .pricing-features li i {
-            margin-right: 0.5rem;
-            color: var(--light-green);
-        }
-
-        .pricing-card.featured .pricing-features li i {
-            color: var(--accent-green);
-        }
-
-        .gallery {
-            padding: 80px 0;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1rem;
-        }
-
-        .gallery-item {
-            position: relative;
-            overflow: hidden;
-            border-radius: 10px;
-            height: 250px;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.1);
-        }
-
-        .gallery-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(45, 106, 79, 0.7);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .gallery-item:hover .gallery-overlay {
-            opacity: 1;
-        }
-
-        .gallery-overlay p {
-            color: var(--white);
-            font-size: 1.2rem;
-            font-weight: bold;
-        }
-
-        .faq {
-            padding: 80px 0;
-            background-color: var(--pale-green);
-        }
-
-        .faq-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .faq-item {
-            background-color: var(--white);
-            border-radius: 10px;
-            margin-bottom: 1rem;
-            overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .faq-question {
-            padding: 1.5rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--primary-green);
-        }
-
-        .faq-question i {
-            transition: transform 0.3s;
-        }
-
-        .faq-item.active .faq-question i {
-            transform: rotate(180deg);
-        }
-
-        .faq-answer {
-            padding: 0 1.5rem;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s, padding 0.3s;
-            color: var(--text-dark);
-        }
-
-        .faq-item.active .faq-answer {
-            padding: 0 1.5rem 1.5rem;
-            max-height: 500px;
-        }
-
-        .contact {
-            padding: 80px 0;
-        }
-
-        .contact-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-        }
-
-        .contact-item i {
-            font-size: 1.5rem;
-            color: var(--primary-green);
-            margin-top: 0.3rem;
-        }
-
-        .contact-form {
-            background-color: var(--pale-green);
-            padding: 2rem;
-            border-radius: 10px;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: bold;
-            color: var(--primary-green);
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 1rem;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 150px;
-        }
-
-        footer {
-            background-color: var(--primary-green);
-            color: var(--white);
-            padding: 3rem 0 1rem;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-section h3 {
-            margin-bottom: 1rem;
-            color: var(--accent-green);
-        }
-
-        .footer-section ul {
-            list-style: none;
-        }
-
-        .footer-section ul li {
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-section ul li a {
-            color: var(--white);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-section ul li a:hover {
-            color: var(--accent-green);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .social-links a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            color: var(--white);
-            transition: background-color 0.3s;
-        }
-
-        .social-links a:hover {
-            background-color: var(--light-green);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .toast {
-            position: fixed;
-            top: 25px;
-            right: 25px;
-            max-width: 400px;
-            min-width: 300px;
-            background: white;
-            padding: 16px 20px;
-            border-radius: 10px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-            transform: translateX(450px);
-            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            z-index: 10000;
-            overflow: hidden;
-        }
-
-        .toast.show {
-            transform: translateX(0);
-        }
-
-        .toast-content {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .toast-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 18px;
-            flex-shrink: 0;
-        }
-
-        .toast-success {
-            border-left: 4px solid #10b981;
-        }
-
-        .toast-success .toast-icon {
-            background: #d1fae5;
-            color: #065f46;
-        }
-
-        .toast-error {
-            border-left: 4px solid #ef4444;
-        }
-
-        .toast-error .toast-icon {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-
-        .toast-message {
-            color: #1f2937;
-            font-size: 15px;
-            line-height: 1.5;
-            font-weight: 500;
-        }
-
-        .toast-progress {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary-green), var(--light-green));
-            width: 100%;
-            animation: progress 3.5s linear;
-        }
-
-        @keyframes progress {
-            from {
-                width: 100%;
-            }
-            to {
-                width: 0%;
-            }
-        }
-
-        @media (max-width: 992px) {
-            .about-content,
-            .contact-content {
-                flex-direction: column;
-                grid-template-columns: 1fr;
-            }
-
-            .hero-content h1 {
-                font-size: 2.5rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            nav ul {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            nav ul li {
-                margin: 0 0.5rem;
-            }
-
-            .hero {
-                height: 60vh;
-            }
-
-            .hero-content h1 {
-                font-size: 2rem;
-            }
-
-            .hero-content p {
-                font-size: 1.2rem;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .pricing-table {
-                grid-template-columns: 1fr;
-            }
-
-            .pricing-card.featured {
-                transform: scale(1);
-            }
-        }
-
-        @media (max-width: 480px) {
-            .toast {
-                right: 10px;
-                left: 10px;
-                max-width: none;
-                min-width: auto;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حدائق التميّز | تصميم وتنفيذ وصيانة الحدائق في الرياض</title>
+<meta name="description" content="حدائق التميّز: تصميم حدائق، تنفيذ، ريّ أوتوماتيكي، إضاءة خارجية وصيانة شهرية في الرياض. معاينة مجانية وعرض سعر واضح قبل البدء.">
+<meta property="og:title" content="حدائق التميّز | تصميم وتنفيذ الحدائق في الرياض">
+<meta property="og:description" content="معاينة، تصميم، تنفيذ، وصيانة شهرية. عرض سعر واضح قبل البدء.">
+<meta property="og:image" content="img/hero-garden.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314342b'/%3E%3Cpath d='M16 24c0-6 3-9 8-10-1 6-4 9-8 10Zm0 0c0-6-3-9-8-10 1 6 4 9 8 10Z' fill='%23a8c39a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <div class="container header-content">
-            <div class="logo">
-                <i class="fas fa-leaf"></i>
-                Gardens of Distinction
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#pricing">Pricing</a></li>
-                    <li><a href="#gallery">Gallery</a></li>
-                    <li><a href="#faq">FAQ</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
+<a class="skip" href="#services">تجاوز إلى الخدمات</a>
+
+<header class="head" id="top">
+  <div class="wrap head-in">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path d="M20 33c0-9 4.5-14 12-15-1.5 9-6 14-12 15Zm0 0C20 24 15.5 19 8 18c1.5 9 6 14 12 15Z" fill="#a8c39a"/><path d="M20 33V17" stroke="#a8c39a" stroke-width="1.6"/></svg>
+      <span><strong>حدائق التميّز</strong><small>Gardens of Distinction</small></span>
+    </a>
+    <nav id="nav" class="nav" aria-label="القائمة الرئيسية">
+      <a href="#services">الخدمات</a>
+      <a href="#work">أعمالنا</a>
+      <a href="#process">كيف نعمل</a>
+      <a href="#plans">الصيانة</a>
+      <a href="#quote">عرض سعر</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-line" href="tel:+966500000000"><bdi dir="ltr">+966 50 000 0000</bdi></a>
+      <a class="btn btn-solid" href="#quote">اطلب معاينة</a>
+      <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="kicker">الرياض والمنطقة الوسطى</p>
+        <h1>حديقة تُصمَّم لبيتك،<br>لا لكتالوج جاهز</h1>
+        <p class="hero-p">نعاين الأرض أولًا: الظل، التربة، اتجاه الشمس، واستهلاك المياه. بعدها نرسم مخططًا يناسب مساحتك وميزانيتك، وننفّذه بفريق واحد من أول شتلة إلى آخر لمبة إضاءة.</p>
+        <div class="hero-btns">
+          <a class="btn btn-solid btn-lg" href="#quote">اطلب معاينة مجانية</a>
+          <a class="btn btn-line btn-lg" href="#work">شوف أعمالنا</a>
         </div>
-    </header>
+        <ul class="hero-nums">
+          <li><b>٢٠١٤</b><span>سنة التأسيس</span></li>
+          <li><b>١٨٠+</b><span>حديقة في الرياض</span></li>
+          <li><b>١٢ شهرًا</b><span>ضمان على التنفيذ</span></li>
+        </ul>
+      </div>
+      <div class="hero-figure">
+        <img src="img/hero-garden.jpg" width="960" height="640" alt="حديقة منسّقة بأقواس نباتية وممر حجري" fetchpriority="high">
+      </div>
+    </div>
+  </section>
 
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>Gardens of Distinction</h1>
-            <p>Transform your outdoor space into a stunning landscape that reflects your style and enhances your lifestyle</p>
-            <a href="#contact" class="btn">Get a Free Quote</a>
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">الخدمات</p>
+        <h2>من المخطط إلى الصيانة</h2>
+        <p class="sec-sub">كل خدمة بسعر يبدأ من رقم واضح، والعرض النهائي بعد المعاينة. لا نبدأ عملًا قبل أن تعرف التكلفة كاملة.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc">
+          <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/></svg></span>
+          <h3>تصميم الحدائق</h3>
+          <p>مخطط تنسيق نباتي، مسارات، مصادر مياه، وإضاءة. تشوف التصميم قبل أي تنفيذ.</p>
+          <span class="svc-price">من ٢٥٠٠ ر.س</span>
+        </article>
+        <article class="svc">
+          <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c-4 0-7-3-7-7 0-5 7-11 7-11s7 6 7 11c0 4-3 7-7 7Z"/><path d="M12 21v-7"/></svg></span>
+          <h3>تنفيذ الحدائق</h3>
+          <p>توريد وزراعة وتركيب شبكة الرّي والتربة المعالَجة، بفريق واحد ومدير مشروع واحد.</p>
+          <span class="svc-price">من ٣٥٠ ر.س / م²</span>
+        </article>
+        <article class="svc">
+          <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v6M5 8c2 4 5 5 7 5s5-1 7-5"/><path d="M12 13v8M8 21h8"/></svg></span>
+          <h3>الرّي الأوتوماتيكي</h3>
+          <p>شبكة تنقيط ورشّاشات مع مراقب رطوبة، توفّر ٣٠٪ من استهلاك المياه في المتوسط.</p>
+          <span class="svc-price">من ٤٥٠٠ ر.س</span>
+        </article>
+        <article class="svc">
+          <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.8V16h-7v-2.2A6 6 0 0 1 12 3Z"/></svg></span>
+          <h3>الإضاءة الخارجية</h3>
+          <p>إضاءة LED مقاومة لحرارة الرياض على المسارات والأشجار والواجهة، بتوقيت أوتوماتيكي.</p>
+          <span class="svc-price">من ٣٢٠٠ ر.س</span>
+        </article>
+        <article class="svc">
+          <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20c4-1 6-4 6-8M20 20c-4-1-6-4-6-8"/><path d="M12 4v8"/><circle cx="12" cy="12" r="2"/></svg></span>
+          <h3>العشب والمسطحات</h3>
+          <p>عشب طبيعي أو صناعي مع تسوية وتربة مناسبة، وخيار العشب الطبيعي القليل الاستهلاك للمياه.</p>
+          <span class="svc-price">من ٦٥ ر.س / م²</span>
+        </article>
+        <article class="svc">
+          <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+          <h3>الصيانة الشهرية</h3>
+          <p>تقليم، تسميد، ضبط الرّي، ومكافحة آفات بزيارات مجدولة وتقرير مصوّر بعد كل زيارة.</p>
+          <span class="svc-price">من ٦٥٠ ر.س / شهر</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">أعمالنا</p>
+        <h2>ثلاث حدائق، ثلاث مشاكل مختلفة</h2>
+        <p class="sec-sub">كل مشروع بدأ بمعاينة. هذه نماذج من التنفيذ وما عالجناه في كل موقع.</p>
+      </div>
+      <div class="work-grid">
+        <figure class="work-card">
+          <img src="img/project-villa.jpg" width="800" height="600" alt="حديقة فيلا مع مسبح وإضاءة ليلية" loading="lazy">
+          <figcaption>
+            <h3>فيلا في حي الملقا</h3>
+            <p>٤٢٠ م² · حديقة خلفية مع مسبح. المشكلة: شمس مباشرة على الجلسة بعد الظهر. الحل: أشجار ظلّية سريعة النمو وستارة نباتية على الجدار الغربي.</p>
+          </figcaption>
+        </figure>
+        <figure class="work-card">
+          <img src="img/project-majlis.jpg" width="800" height="600" alt="جلسة خارجية بين الأشجار والنباتات" loading="lazy">
+          <figcaption>
+            <h3>استراحة في حي العارض</h3>
+            <p>٨٠٠ م² · جلسة خارجية وعشب طبيعي. المشكلة: تربة طينية وصرف ضعيف. الحل: تسوية بميول خفيفة وطبقة صرف قبل الزراعة.</p>
+          </figcaption>
+        </figure>
+        <figure class="work-card">
+          <img src="img/project-entry.jpg" width="800" height="600" alt="ممر حديقة محاط بالشجيرات" loading="lazy">
+          <figcaption>
+            <h3>مدخل فيلا في الياسمين</h3>
+            <p>٦٠ م² · مدخل ضيق. المشكلة: مساحة صغيرة وماء قليل. الحل: نباتات ظلّية قليلة الاستهلاك وريّ بالتنقيط على مؤقت.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">كيف نعمل</p>
+        <h2>أربع خطوات، ومدة كل خطوة معلومة</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-n">١</span>
+          <h3>المعاينة</h3>
+          <p>نزور الموقع ونقيس المساحة ونفحص التربة والمياه والظل. يوم واحد، بدون مقابل داخل الرياض.</p>
+        </li>
+        <li>
+          <span class="step-n">٢</span>
+          <h3>التصميم والعرض</h3>
+          <p>مخطط تفصيلي وقائمة نباتات وعرض سعر ببنود واضحة. من ٣ إلى ٥ أيام عمل.</p>
+        </li>
+        <li>
+          <span class="step-n">٣</span>
+          <h3>التنفيذ</h3>
+          <p>فريق تنفيذ واحد ومدير مشروع مسؤول عن الجدول. من أسبوع إلى ثلاثة حسب المساحة.</p>
+        </li>
+        <li>
+          <span class="step-n">٤</span>
+          <h3>التسليم والصيانة</h3>
+          <p>تشغيل شبكة الرّي وتسليم دليل عناية بالحديقة، ثم صيانة شهرية إن رغبت.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="plans" id="plans">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">الصيانة</p>
+        <h2>باقات صيانة شهرية</h2>
+        <p class="sec-sub">الأسعار لحديقة حتى ٤٠٠ م² داخل الرياض. المساحات الأكبر تُسعَّر بعد المعاينة.</p>
+      </div>
+      <div class="plan-grid">
+        <article class="plan">
+          <h3>الأساسية</h3>
+          <p class="plan-price"><b>٦٥٠</b> ر.س / شهر</p>
+          <ul>
+            <li>زيارتان شهريًا</li>
+            <li>تقليم خفيف وتنظيف</li>
+            <li>ضبط برنامج الرّي</li>
+            <li>تسميد موسمي</li>
+          </ul>
+        </article>
+        <article class="plan plan-featured">
+          <span class="tag">الأكثر طلبًا</span>
+          <h3>الشاملة</h3>
+          <p class="plan-price"><b>١٢٠٠</b> ر.س / شهر</p>
+          <ul>
+            <li>أربع زيارات شهريًا</li>
+            <li>تقليم كامل للنباتات والأشجار</li>
+            <li>تسميد ومكافحة آفات</li>
+            <li>فحص شبكة الرّي والإضاءة</li>
+            <li>تقرير مصوّر بعد كل زيارة</li>
+          </ul>
+        </article>
+        <article class="plan">
+          <h3>مخصصة</h3>
+          <p class="plan-price"><b>حسب المساحة</b></p>
+          <ul>
+            <li>للمشاريع التجارية والاستراحات</li>
+            <li>جدول زيارات على مدار السنة</li>
+            <li>فريق مخصص وعقد سنوي</li>
+            <li>استجابة خلال ٢٤ ساعة للأعطال</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote" id="quote">
+    <div class="wrap quote-in">
+      <div class="quote-copy">
+        <p class="kicker">عرض سعر</p>
+        <h2>اكتب تفاصيل موقعك</h2>
+        <p>نرد عليك بموعد معاينة خلال يوم عمل. المعاينة داخل الرياض مجانية، وخارجها تُخصم من قيمة المشروع عند التنفيذ.</p>
+        <ul class="quote-points">
+          <li>عرض سعر ببنود واضحة، بدون تكاليف مخفية</li>
+          <li>ضمان ١٢ شهرًا على أعمال التنفيذ والرّي</li>
+          <li>يمكنك طلب التصميم فقط بدون تنفيذ</li>
+        </ul>
+        <div class="quote-contact">
+          <span>أو تواصل مباشرة:</span>
+          <a href="tel:+966500000000"><bdi dir="ltr">+966 50 000 0000</bdi></a>
         </div>
-    </section>
-
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Us</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>At Gardens of Distinction, we design and care for gardens, lawns and outdoor spaces. We start with how you use your space, then plan the planting, paths and lighting around it.</p>
-                    <p>We believe that a well-designed garden not only enhances the beauty of your property but also improves your quality of life. Whether you're looking for a complete garden transformation or simple maintenance, we have the expertise to exceed your expectations.</p>
-                    <p>We keep the process simple: a visit, a clear plan, then careful work.</p>
-                    <a href="#services" class="btn">Our Services</a>
-                </div>
-                <div class="about-image">
-                    <img src="https://picsum.photos/seed/garden-team/600/400.jpg" alt="Our Team">
-                </div>
-            </div>
+      </div>
+      <form class="form" id="quote-form" novalidate>
+        <div class="field">
+          <label for="name">الاسم</label>
+          <input id="name" name="name" type="text" autocomplete="name" required placeholder="مثال: عبدالله الشمري">
+          <small class="err" data-err="name"></small>
         </div>
-    </section>
-
-    <section id="services" class="services">
-        <div class="container">
-            <h2 class="section-title">Our Services</h2>
-            <div class="services-grid">
-                <div class="service-card">
-                    <img src="https://picsum.photos/seed/garden-design/400/300.jpg" alt="Garden Design">
-                    <div class="service-content">
-                        <h3>Garden Design</h3>
-                        <p>Custom garden designs tailored to your preferences, property layout, and local climate conditions.</p>
-                        <a href="#contact" class="btn">Learn More</a>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <img src="https://picsum.photos/seed/lawn-care/400/300.jpg" alt="Lawn Care">
-                    <div class="service-content">
-                        <h3>Lawn Care & Maintenance</h3>
-                        <p>Regular lawn mowing, fertilization, weed control, and seasonal clean-up to keep your lawn pristine.</p>
-                        <a href="#contact" class="btn">Learn More</a>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <img src="https://picsum.photos/seed/hardscaping/400/300.jpg" alt="Hardscaping">
-                    <div class="service-content">
-                        <h3>Hardscaping</h3>
-                        <p>Patio installation, walkways, retaining walls, and other structural elements to enhance your landscape.</p>
-                        <a href="#contact" class="btn">Learn More</a>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <img src="https://picsum.photos/seed/planting/400/300.jpg" alt="Planting">
-                    <div class="service-content">
-                        <h3>Planting & Garden Installation</h3>
-                        <p>Professional planting of trees, shrubs, flowers, and garden beds to create a vibrant landscape.</p>
-                        <a href="#contact" class="btn">Learn More</a>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <img src="https://picsum.photos/seed/irrigation/400/300.jpg" alt="Irrigation">
-                    <div class="service-content">
-                        <h3>Irrigation Systems</h3>
-                        <p>Design and installation of efficient irrigation systems to keep your plants healthy while conserving water.</p>
-                        <a href="#contact" class="btn">Learn More</a>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <img src="https://picsum.photos/seed/lighting/400/300.jpg" alt="Lighting">
-                    <div class="service-content">
-                        <h3>Landscape Lighting</h3>
-                        <p>Strategic lighting design to highlight your garden's best features and enhance nighttime safety.</p>
-                        <a href="#contact" class="btn">Learn More</a>
-                    </div>
-                </div>
-            </div>
+        <div class="field">
+          <label for="phone">رقم الجوال</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05XXXXXXXX">
+          <small class="err" data-err="phone"></small>
         </div>
-    </section>
-
-    <section id="pricing" class="pricing">
-        <div class="container">
-            <h2 class="section-title">Our Pricing</h2>
-            <div class="pricing-table">
-                <div class="pricing-card">
-                    <h3>Basic Garden Care</h3>
-                    <div class="price">$40<span>/hour</span></div>
-                    <ul class="pricing-features">
-                        <li><i class="fas fa-check"></i> Lawn mowing</li>
-                        <li><i class="fas fa-check"></i> Basic weed control</li>
-                        <li><i class="fas fa-check"></i> Edge trimming</li>
-                        <li><i class="fas fa-check"></i> Seasonal cleanup</li>
-                    </ul>
-                    <a href="#contact" class="btn">Get Started</a>
-                </div>
-                <div class="pricing-card featured">
-                    <h3>Complete Garden Service</h3>
-                    <div class="price">$50<span>/hour</span></div>
-                    <ul class="pricing-features">
-                        <li><i class="fas fa-check"></i> All Basic Services</li>
-                        <li><i class="fas fa-check"></i> Fertilization</li>
-                        <li><i class="fas fa-check"></i> Pest control</li>
-                        <li><i class="fas fa-check"></i> Plant care</li>
-                        <li><i class="fas fa-check"></i> Mulching</li>
-                    </ul>
-                    <a href="#contact" class="btn">Get Started</a>
-                </div>
-                <div class="pricing-card">
-                    <h3>Premium Landscape Design</h3>
-                    <div class="price">$75<span>/hour</span></div>
-                    <ul class="pricing-features">
-                        <li><i class="fas fa-check"></i> All Complete Services</li>
-                        <li><i class="fas fa-check"></i> Custom design plan</li>
-                        <li><i class="fas fa-check"></i> Plant selection</li>
-                        <li><i class="fas fa-check"></i> Hardscape planning</li>
-                        <li><i class="fas fa-check"></i> Project management</li>
-                    </ul>
-                    <a href="#contact" class="btn">Get Started</a>
-                </div>
-            </div>
+        <div class="field">
+          <label for="property">نوع العقار</label>
+          <select id="property" name="property" required>
+            <option value="">اختر</option>
+            <option>فيلا</option>
+            <option>استراحة</option>
+            <option>مشروع تجاري</option>
+            <option>سطح أو شرفة</option>
+          </select>
+          <small class="err" data-err="property"></small>
         </div>
-    </section>
-
-    <section id="gallery" class="gallery">
-        <div class="container">
-            <h2 class="section-title">Our Work</h2>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="https://picsum.photos/seed/garden1/400/300.jpg" alt="Garden Project 1">
-                    <div class="gallery-overlay">
-                        <p>Modern Garden Design</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://picsum.photos/seed/garden2/400/300.jpg" alt="Garden Project 2">
-                    <div class="gallery-overlay">
-                        <p>Japanese Zen Garden</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://picsum.photos/seed/garden3/400/300.jpg" alt="Garden Project 3">
-                    <div class="gallery-overlay">
-                        <p>Cottage Garden</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://picsum.photos/seed/garden4/400/300.jpg" alt="Garden Project 4">
-                    <div class="gallery-overlay">
-                        <p>Water Feature Installation</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://picsum.photos/seed/garden5/400/300.jpg" alt="Garden Project 5">
-                    <div class="gallery-overlay">
-                        <p>Patio & Walkway</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://picsum.photos/seed/garden6/400/300.jpg" alt="Garden Project 6">
-                    <div class="gallery-overlay">
-                        <p>Complete Backyard Transformation</p>
-                    </div>
-                </div>
-            </div>
+        <div class="field">
+          <label for="area">المساحة التقريبية (م²)</label>
+          <input id="area" name="area" type="text" inputmode="numeric" placeholder="مثال: ٣٠٠">
+          <small class="err" data-err="area"></small>
         </div>
-    </section>
-
-    <section id="faq" class="faq">
-        <div class="container">
-            <h2 class="section-title">Frequently Asked Questions</h2>
-            <div class="faq-container">
-                <div class="faq-item">
-                    <div class="faq-question">
-                        How often should I have my lawn mowed?
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>During the growing season (spring through early fall), we recommend mowing your lawn once a week. In slower growth periods, every 10-14 days may be sufficient. Regular mowing promotes healthier grass and prevents weed growth.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">
-                        What is the best time of year to plant new trees and shrubs?
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Fall is generally the best time for planting most trees and shrubs as it allows roots to establish before winter. Early spring is also a good option. Avoid planting during the heat of summer when plants are under stress.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">
-                        Do you offer organic lawn care options?
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Yes, we offer organic lawn care programs that use natural fertilizers and pest control methods. These options are safer for children, pets, and the environment while still maintaining a beautiful, healthy lawn.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">
-                        How long does a typical landscape design project take?
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>The timeline varies depending on the scope of the project. Simple garden installations might take 1-2 weeks, while complete landscape transformations can take 4-8 weeks or longer. We'll provide a detailed timeline during the consultation phase.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">
-                        Do you provide maintenance services after installation?
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Absolutely! We offer comprehensive maintenance packages to keep your landscape looking its best year-round. From regular lawn care to seasonal pruning and garden maintenance, we can customize a plan to fit your needs.</p>
-                    </div>
-                </div>
-            </div>
+        <div class="field field-wide">
+          <label for="service">الخدمة المطلوبة</label>
+          <select id="service" name="service" required>
+            <option value="">اختر</option>
+            <option>تصميم فقط</option>
+            <option>تصميم وتنفيذ</option>
+            <option>رّي أوتوماتيكي</option>
+            <option>إضاءة خارجية</option>
+            <option>عشب ومسطحات</option>
+            <option>صيانة شهرية</option>
+          </select>
+          <small class="err" data-err="service"></small>
         </div>
-    </section>
-
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Contact Us</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <h3>Email</h3>
-                            <p>Use the form and we will reply by email.</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-clock"></i>
-                        <div>
-                            <h3>Business Hours</h3>
-                            <p>Monday - Friday: 8:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 4:00 PM<br>Sunday: Closed</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-form">
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <label for="name">Your Name</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Your Email</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" name="phone">
-                        </div>
-                        <div class="form-group">
-                            <label for="service">Service Interested In</label>
-                            <input type="text" id="service" name="service">
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" required></textarea>
-                        </div>
-                        <button type="submit" class="btn">Send Message</button>
-                    </form>
-                </div>
-            </div>
+        <div class="field field-wide">
+          <label for="notes">تفاصيل إضافية</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="الحي، حالة الحديقة الحالية، وأي شيء مهم عن الموقع"></textarea>
         </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Gardens of Distinction</h3>
-                    <p>Designing and caring for outdoor spaces. Our passion is transforming landscapes into stunning environments that enhance your lifestyle.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-pinterest"></i></a>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h3>Quick Links</h3>
-                    <ul>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#services">Our Services</a></li>
-                        <li><a href="#pricing">Pricing</a></li>
-                        <li><a href="#gallery">Gallery</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>Services</h3>
-                    <ul>
-                        <li><a href="#">Garden Design</a></li>
-                        <li><a href="#">Lawn Care</a></li>
-                        <li><a href="#">Hardscaping</a></li>
-                        <li><a href="#">Irrigation</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>Contact Info</h3>
-                    <ul>
-                        <li><i class="fas fa-envelope"></i> Contact us through the form</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Gardens of Distinction. Demo project, fictional company.</p>
-            </div>
+        <div class="form-foot field-wide">
+          <button class="btn btn-solid btn-lg" type="submit">أرسل الطلب</button>
+          <p class="form-note">نجهّز لك رسالة واتساب فيها الطلب، وترسلها بضغطة واحدة.</p>
         </div>
-    </footer>
+        <div class="form-ok field-wide" id="form-ok" role="status" hidden>
+          <strong>جاهز للإرسال</strong>
+          <p>فتحنا واتساب برسالة فيها طلبك. إذا ما فتح، اضغط الزر:</p>
+          <a class="btn btn-wa" id="wa-send" href="#" target="_blank" rel="noopener">افتح واتساب</a>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
 
-    <script>
-        document.querySelectorAll('.faq-question').forEach(question => {
-            question.addEventListener('click', () => {
-                const faqItem = question.parentElement;
-                const isActive = faqItem.classList.contains('active');
-                
-                document.querySelectorAll('.faq-item').forEach(item => {
-                    item.classList.remove('active');
-                });
-                
-                if (!isActive) {
-                    faqItem.classList.add('active');
-                }
-            });
-        });
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <strong>حدائق التميّز</strong>
+      <p>تصميم وتنفيذ وصيانة الحدائق في الرياض. موقع تجريبي لعرض التصميم: الأسماء والأسعار وأرقام التواصل للعرض فقط.</p>
+    </div>
+    <div>
+      <h4>الخدمات</h4>
+      <ul>
+        <li><a href="#services">تصميم الحدائق</a></li>
+        <li><a href="#services">التنفيذ</a></li>
+        <li><a href="#services">الرّي والإضاءة</a></li>
+        <li><a href="#plans">الصيانة</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>الشركة</h4>
+      <ul>
+        <li><a href="#work">أعمالنا</a></li>
+        <li><a href="#process">كيف نعمل</a></li>
+        <li><a href="#quote">اطلب عرض سعر</a></li>
+        <li><a href="credits.html">مصادر الصور</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>تواصل</h4>
+      <ul>
+        <li><a href="tel:+966500000000"><bdi dir="ltr">+966 50 000 0000</bdi></a></li>
+        <li><a href="mailto:hello@example.com">البريد</a></li>
+        <li><a href="https://ziadtaham.github.io/ziad-taha-portfolio/" target="_blank" rel="noopener">تصميم وتطوير: زياد طه</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 حدائق التميّز — نموذج تجريبي</span>
+    <span>الرياض، المملكة العربية السعودية</span>
+  </div>
+</footer>
 
-        function showToast(message, type = 'success') {
-            const toast = document.createElement('div');
-            toast.className = `toast toast-${type}`;
-            toast.innerHTML = `
-                <div class="toast-content">
-                    <span class="toast-icon">${type === 'success' ? '✓' : '✕'}</span>
-                    <span class="toast-message">${message}</span>
-                </div>
-                <div class="toast-progress"></div>
-            `;
-            
-            document.body.appendChild(toast);
-            
-            setTimeout(() => toast.classList.add('show'), 10);
-            
-            setTimeout(() => {
-                toast.classList.remove('show');
-                setTimeout(() => toast.remove(), 400);
-            }, 3500);
-        }
+<div class="mobile-bar">
+  <a class="btn btn-solid" href="#quote">اطلب معاينة</a>
+  <a class="btn btn-line" href="tel:+966500000000">اتصل</a>
+</div>
 
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(this);
-            const webAppURL = 'https://script.google.com/macros/s/AKfycbxoLaTNUI0NARsHmGKT6YFDbLdUDs4cwnYQpKsA5LaFjGyJ5qwG1Grsf5iGZAkOlgWyeQ/exec';
-            
-            const submitBtn = this.querySelector('button[type="submit"]');
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
-            
-            fetch(webAppURL, {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    showToast('✅ ' + data.message, 'success');
-                    this.reset();
-                } else {
-                    showToast('⚠️ Error: ' + data.message, 'error');
-                }
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Send Message';
-            })
-            .catch(error => {
-                showToast('❌ Error submitting form. Please try again.', 'error');
-                console.error('Error:', error);
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Send Message';
-            });
-        });
-
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
-            } else {
-                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
-            }
-        });
-    </script>
+<script src="script.js"></script>
 </body>
 </html>
-<!-- Gardens of Distinction demo, fictional company -->

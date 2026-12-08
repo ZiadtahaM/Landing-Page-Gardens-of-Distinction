@@ -1,93 +1,65 @@
-document.querySelectorAll('.faq-question').forEach(question => {
-    question.addEventListener('click', () => {
-        const faqItem = question.parentElement;
-        const isActive = faqItem.classList.contains('active');
-        
-        document.querySelectorAll('.faq-item').forEach(item => {
-            item.classList.remove('active');
-        });
-        
-        if (!isActive) {
-            faqItem.classList.add('active');
-        }
+(function () {
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  if (burger && nav) {
+    burger.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-});
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+    });
+  }
 
-function showToast(message, type = 'success') {
-    const toast = document.createElement('div');
-    toast.className = `toast toast-${type}`;
-    toast.innerHTML = `
-        <div class="toast-content">
-            <span class="toast-icon">${type === 'success' ? '✓' : '✕'}</span>
-            <span class="toast-message">${message}</span>
-        </div>
-    `;
-    
-    document.body.appendChild(toast);
-    
-    setTimeout(() => toast.classList.add('show'), 10);
-    
-    setTimeout(() => {
-        toast.classList.remove('show');
-        setTimeout(() => toast.remove(), 300);
-    }, 3000);
-}
+  var form = document.getElementById('quote-form');
+  if (!form) return;
+  var ok = document.getElementById('form-ok');
+  var waSend = document.getElementById('wa-send');
+  var SHOP_WA = '966500000000';
 
-document.getElementById('contactForm').addEventListener('submit', function(e) {
+  function setError(name, msg) {
+    var el = form.querySelector('[data-err="' + name + '"]');
+    if (el) el.textContent = msg || '';
+    var input = form.querySelector('[name="' + name + '"]');
+    if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  }
+
+  function validate() {
+    var okAll = true;
+    var phone = form.phone.value.replace(/[\s-]/g, '');
+    if (form.name.value.trim().length < 2) { setError('name', 'اكتب اسمك'); okAll = false; } else setError('name', '');
+    if (!/^(?:\+?966|0)?5\d{8}$/.test(phone)) { setError('phone', 'رقم جوال سعودي: 05XXXXXXXX'); okAll = false; } else setError('phone', '');
+    if (!form.property.value) { setError('property', 'اختر نوع العقار'); okAll = false; } else setError('property', '');
+    if (!form.service.value) { setError('service', 'اختر الخدمة المطلوبة'); okAll = false; } else setError('service', '');
+    return okAll;
+  }
+
+  form.addEventListener('submit', function (e) {
     e.preventDefault();
-    
-    const formData = new FormData(this);
-    const webAppURL = 'https://script.google.com/macros/s/AKfycbxoLaTNUI0NARsHmGKT6YFDbLdUDs4cwnYQpKsA5LaFjGyJ5qwG1Grsf5iGZAkOlgWyeQ/exec';
-    
-    const submitBtn = this.querySelector('button[type="submit"]');
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending...';
-    
-    fetch(webAppURL, {
-        method: 'POST',
-        body: formData
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.status === 'success') {
-            showToast(data.message, 'success');
-            this.reset();
-        } else {
-            showToast('Error: ' + data.message, 'error');
-        }
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Send Message';
-    })
-    .catch(error => {
-        showToast('Error submitting form. Please try again.', 'error');
-        console.error('Error:', error);
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Send Message';
-    });
-});
-
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
-            window.scrollTo({
-                top: targetElement.offsetTop - 80,
-                behavior: 'smooth'
-            });
-        }
-    });
-});
-
-window.addEventListener('scroll', function() {
-    const header = document.querySelector('header');
-    if (window.scrollY > 100) {
-        header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
-    } else {
-        header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+    if (!validate()) {
+      var bad = form.querySelector('[aria-invalid="true"]');
+      if (bad) bad.focus();
+      return;
     }
-});
+    var lines = [
+      'طلب عرض سعر — حدائق التميّز',
+      'الاسم: ' + form.name.value.trim(),
+      'الجوال: ' + form.phone.value.trim(),
+      'نوع العقار: ' + form.property.value,
+      'الخدمة: ' + form.service.value
+    ];
+    if (form.area.value.trim()) lines.push('المساحة: ' + form.area.value.trim() + ' م²');
+    if (form.notes.value.trim()) lines.push('ملاحظات: ' + form.notes.value.trim());
+
+    var url = 'https://wa.me/' + SHOP_WA + '?text=' + encodeURIComponent(lines.join('\n'));
+    waSend.href = url;
+    ok.hidden = false;
+    window.open(url, '_blank', 'noopener');
+    ok.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+
+  ['name', 'phone', 'property', 'service'].forEach(function (n) {
+    var el = form.querySelector('[name="' + n + '"]');
+    if (el) el.addEventListener('input', function () { setError(n, ''); });
+  });
+})();
